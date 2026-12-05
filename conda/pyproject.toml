@@ -1,0 +1,23 @@
+# conda 管理「環境」（Python、套件），這個檔案只描述「我們自己的套件 pymethod」
+# environment.yml 裡的 `pip: - -e .` 會依這個檔案把 src/pymethod 以可編輯模式安裝
+[project]
+name = "py-method-conda"
+version = "0.1.0"
+description = "conda 環境練習"
+requires-python = ">=3.12"
+dependencies = [
+    "requests",
+]
+
+[project.scripts]
+pymethod = "pymethod.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pymethod"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

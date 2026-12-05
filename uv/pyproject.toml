@@ -1,0 +1,31 @@
+[project]
+name = "py-method-uv"
+version = "0.1.0"
+description = "uv 環境練習"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1.2",
+    "requests==2.32.3",
+]
+
+# 安裝後可以直接在終端機打 `pymethod`
+[project.scripts]
+pymethod = "pymethod.cli:main"
+
+# 開發用套件（uv sync 預設會一起裝），用 uv add --dev <套件> 加入
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+# 有 build-system，uv 才會把 src/pymethod 當成套件安裝進 .venv
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pymethod"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

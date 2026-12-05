@@ -1,0 +1,35 @@
+{
+    // 容器名稱，會顯示在 VS Code 左下角
+    "name": "py-method devcontainer",
+
+    // 用 Dockerfile 建置映像檔（而不是直接拉 image）
+    "build": {
+        "dockerfile": "Dockerfile",
+        // build context 設為上一層（專案根目錄），Dockerfile 才能 COPY requirements.txt
+        "context": ".."
+    },
+
+    // 以非 root 的 vscode 使用者身分進入容器
+    "remoteUser": "vscode",
+
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python"
+            },
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance"
+            ]
+        }
+    },
+
+    // pip --user 安裝的指令（例如 pymethod）放在 ~/.local/bin，加進 PATH
+    "remoteEnv": {
+        "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+    },
+
+    // 容器建好後執行一次：
+    // 以可編輯模式安裝本專案（第三方套件已在映像檔裡，所以 --no-deps），再跑一次測試確認環境正常
+    "postCreateCommand": "pip install --user --no-deps -e . && python -m pytest"
+}
